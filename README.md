@@ -25,7 +25,7 @@ for val := range ch {
 
 Ideally, the underlying channel would be `close`d when its underlying `context.Context` is closed, but this is easy to forget to do, or do incorrectly. Instead, it would be better if the channel operations themselves were context aware.
 
-Thankfully, channel operations work with select!
+Thankfully, channel operations work with `select`, which is!
 
 <details><summary>Click to expand</summary>
 
@@ -70,12 +70,12 @@ However, all that `select`ing can easily make simple functions look complicated,
 ```go
 // receive from a channel
 val, err := chanctx.Receive(ctx, ch)
-if err != nil [
+if err != nil {
 	// the channel was closed, or context canceled
 }
 
 // send to a channel
-if err := chanctx.Send(ctx, ch); err != nil [
+if err := chanctx.Send(ctx, ch); err != nil {
 	// context was cancelled
 }
 
