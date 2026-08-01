@@ -1,0 +1,25 @@
+[settings]
+experimental = true
+lockfile = true
+idiomatic_version_file_enable_tools = ["go"]
+
+[tools]
+lefthook = "2"
+golangci-lint = "2"
+
+[tasks.lefthook-install]
+run = "lefthook check-install || lefthook install"
+
+[[hooks.enter]]
+run = "mise install --locked"
+
+[[hooks.enter]]
+task = "lefthook-install"
+
+[[watch_files]]
+patterns = ["mise.toml"]
+run = "mise install"
+
+[[watch_files]]
+patterns = ["lefthook.yml"]
+task = "lefthook-install"

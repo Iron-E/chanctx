@@ -1,0 +1,83 @@
+version: "2"
+formatters:
+  enable:
+    - gci
+    - gofmt
+linters:
+  enable:
+    - asasalint
+    - asciicheck
+    - bidichk
+    - bodyclose
+    - canonicalheader
+    - containedctx
+    - contextcheck
+    - copyloopvar
+    - dogsled
+    - dupl
+    - dupword
+    - durationcheck
+    - err113
+    - errchkjson
+    - errname
+    - errorlint
+    - exhaustive
+    - fatcontext
+    - gocheckcompilerdirectives
+    - gochecknoglobals
+    - gochecknoinits
+    - gochecksumtype
+    - goconst
+    - gocritic
+    - goheader
+    - goprintffuncname
+    - gosec
+    - gosmopolitan
+    - grouper
+    - importas
+    - inamedparam
+    - intrange
+    - lll
+    - loggercheck
+    - maintidx
+    - makezero
+    - mirror
+    - misspell
+    - modernize
+    - musttag
+    - nestif
+    - nilerr
+    - nilnil
+    - noctx
+    - nolintlint
+    - nosprintfhostport
+    - perfsprint
+    - prealloc
+    - predeclared
+    - reassign
+    - revive
+    - sloglint
+    - testableexamples
+    - unconvert
+    - unparam
+    - usestdlibvars
+  exclusions:
+    presets:
+      - comments
+    rules:
+      - &weak-crypto
+        path: _test.go
+        text: "G404:" # weak crypto can be used in tests
+        linters:
+          - gosec
+      - path: _example_test.go
+        <<: *weak-crypto
+  settings:
+    exhaustive:
+      default-signifies-exhaustive: true
+    sloglint:
+      attr-only: true
+    staticcheck:
+      checks:
+        - "-QF1001"
+        - "-ST1023"
