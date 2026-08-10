@@ -31,6 +31,17 @@ var (
 	ErrChanClosed      = errors.New("channel closed")
 )
 
+// Retrieve a value from the channel if there is one ready.
+func TryReceive[T any](ch <-chan T) (val T, ok bool) {
+	select {
+	case val, ok := <-ch:
+		return val, ok
+	default:
+		var zero T
+		return zero, false
+	}
+}
+
 // Try to receive a value from a channel.
 //
 // Returns one of the following:
